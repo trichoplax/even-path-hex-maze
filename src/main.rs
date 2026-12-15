@@ -4,7 +4,6 @@ use svg::node::element::Circle;
 use svg::node::element::Definitions;
 use svg::node::element::Filter;
 use svg::node::element::FilterEffectDisplacementMap;
-use svg::node::element::FilterEffectGaussianBlur;
 use svg::node::element::FilterEffectTurbulence;
 use svg::node::element::Group;
 use svg::node::element::Mask;
@@ -65,9 +64,8 @@ fn main() {
         ];
 
         let mut document = make_svg_document(tile_types, board_size);
-        let image_width =
-            HEXAGON_RADIUS * (5.0 + 3.0 * board_size as f64) + STROKE_WIDTH * 2.0 / ROOT_3;
-        let image_height = HEXAGON_HEIGHT * (3.0 + 2.0 * board_size as f64);
+        let image_width = HEXAGON_RADIUS * (2.0 + 3.0 * board_size as f64);
+        let image_height = HEXAGON_HEIGHT * (1.0 + 2.0 * board_size as f64);
         let centre = Coordinates {
             x: image_width / 2.0,
             y: image_height / 2.0,
@@ -128,9 +126,8 @@ fn save_svg_file(document: Document, filename: &str) {
 }
 
 fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
-    let image_width =
-        HEXAGON_RADIUS * (5.0 + 3.0 * board_size as f64) + STROKE_WIDTH * 2.0 / ROOT_3;
-    let image_height = HEXAGON_HEIGHT * (3.0 + 2.0 * board_size as f64);
+    let image_width = HEXAGON_RADIUS * (2.0 + 3.0 * board_size as f64);
+    let image_height = HEXAGON_HEIGHT * (1.0 + 2.0 * board_size as f64);
     let centre = Coordinates {
         x: image_width / 2.0,
         y: image_height / 2.0,
@@ -253,29 +250,35 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         // .set("fill", "url(#pattern_3)")
         .set("id", "tile_3");
 
-    let blur_filter_definition = Filter::new()
-        .set("id", "blur")
-        .set("filterUnits", "userSpaceOnUse")
-        .add(FilterEffectGaussianBlur::new().set("stdDeviation",0.3));
-
     let displacement_filter_1_definition = Filter::new()
         .set("id","displacement_1")
         .set("filterUnits","UserSpaceOnUse")
-        .add(FilterEffectTurbulence::new().set("type","turbulence").set("baseFrequency",0.2).set("numOctaves",2).set("result","turbulence"))
+        .set("x","0%")
+        .set("y","0%")
+        .set("width","100%")
+        .set("height","100%")
+        .add(FilterEffectTurbulence::new().set("type","fractalNoise").set("baseFrequency",0.2).set("numOctaves",2).set("result","turbulence"))
         .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",9).set("xChannelSelector","R").set("yChannelSelector","G"));
 
     let displacement_filter_2_definition = Filter::new()
         .set("id","displacement_2")
         .set("filterUnits","UserSpaceOnUse")
+        .set("x","0%")
+        .set("y","0%")
+        .set("width","100%")
+        .set("height","100%")
         .add(FilterEffectTurbulence::new().set("type","turbulence").set("baseFrequency",0.1).set("numOctaves",2).set("result","turbulence"))
-        .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",3).set("xChannelSelector","R").set("yChannelSelector","G"));
+        .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",2).set("xChannelSelector","R").set("yChannelSelector","G"));
 
     let displacement_filter_3_definition = Filter::new()
         .set("id","displacement_3")
         .set("filterUnits","UserSpaceOnUse")
-        .add(FilterEffectGaussianBlur::new().set("stdDeviation",0.2).set("result","blur"))
+        .set("x","0%")
+        .set("y","0%")
+        .set("width","100%")
+        .set("height","100%")
         .add(FilterEffectTurbulence::new().set("type","fractalNoise").set("baseFrequency",1).set("numOctaves",1).set("result","turbulence"))
-        .add(FilterEffectDisplacementMap::new().set("in","blur").set("in2","turbulence").set("scale",17).set("xChannelSelector","R").set("yChannelSelector","G"));
+        .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",17).set("xChannelSelector","R").set("yChannelSelector","G"));
 
     let pattern_1a_definition = Pattern::new()
         .set("x", 0)
@@ -284,8 +287,7 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .set("height", 3.3)
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_1a")
-        .add(Circle::new().set("cx",1.5).set("cy",1.5).set("r",1.2).set("fill", "#e42"))
-        .set("patternTransform", "scale(0.9755)");
+        .add(Circle::new().set("cx",1.5).set("cy",1.5).set("r",1.2).set("fill", "#e42"));
 
     let pattern_1b_definition = Pattern::new()
         .set("x", 0)
@@ -295,7 +297,7 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_1b")
         .add(Circle::new().set("cx",1.5).set("cy",1.5).set("r",1.2).set("fill", "#88a"))
-        .set("patternTransform", "scale(0.9755) rotate(54.33766)");
+        .set("patternTransform", "rotate(54.33766)");
 
     let pattern_1c_definition = Pattern::new()
         .set("x", 0)
@@ -305,7 +307,7 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_1c")
         .add(Circle::new().set("cx",1.5).set("cy",1.5).set("r",1.2).set("fill", "#937"))
-        .set("patternTransform", "scale(0.9755) rotate(12.34667)");
+        .set("patternTransform", "rotate(12.34667)");
 
     let pattern_1d_definition = Pattern::new()
         .set("x", 0)
@@ -319,56 +321,57 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .add(Rectangle::new().set("width",image_width).set("height",image_height).set("fill", "url(#pattern_1c)"));
 
     let pattern_1_definition = Pattern::new()
-        .set("x", 0)
-        .set("y", 0)
-        .set("width", image_width)
-        .set("height", image_height)
+        .set("x", -5)
+        .set("y", -5)
+        .set("width", image_width+10.0)
+        .set("height", image_height+10.0)
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_1")
-        .add(Rectangle::new().set("width",image_width).set("height",image_height).set("fill", "url(#pattern_1d)").set("filter", "url(#displacement_1)"));
+        .add(Rectangle::new().set("width",image_width+10.0).set("height",image_height+10.0).set("fill", "url(#pattern_1d)").set("filter", "url(#displacement_1)"));
 
     let pattern_2a_definition = Pattern::new()
-        .set("width", 9)
-        .set("height", 9)
+        .set("width", 3)
+        .set("height", 3)
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_2a")
-        .add(Rectangle::new().set("width", 9).set("height",9).set("fill","#c97"))
-        .add(Rectangle::new().set("width",3).set("height",9).set("fill","#953"))
-        .set("patternTransform", "scale(0.25) rotate(-62.34667)");
+        .add(Rectangle::new().set("width", 3).set("height",3).set("fill","#c97"))
+        .add(Rectangle::new().set("width",1).set("height",3).set("fill","#953"))
+        .set("patternTransform", "rotate(-62.34667)");
 
     let pattern_2_definition = Pattern::new()
-        .set("width", image_width)
-        .set("height", image_height)
+        .set("x",-5)
+        .set("y",-5)
+        .set("width", image_width+10.0)
+        .set("height", image_height+10.0)
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_2")
-        .add(Rectangle::new().set("width", image_width).set("height",image_height).set("fill","url(#pattern_2a)").set("filter", "url(#displacement_2)"));
+        .add(Rectangle::new().set("width", image_width+10.0).set("height",image_height+10.0).set("fill","url(#pattern_2a)").set("filter", "url(#displacement_2)"));
 
     let pattern_3a_definition = Pattern::new()
-        .set("width", 4)
-        .set("height", 4)
+        .set("width", 2)
+        .set("height", 2)
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_3a")
-        .add(Rectangle::new().set("width", 4).set("height",4).set("fill","#b97"))
-        .add(Circle::new().set("cx",1).set("cy",1).set("r",1).set("fill", "#963"))
-        .add(Circle::new().set("cx",3).set("cy",1).set("r",1).set("fill", "#ed2"))
-        .add(Circle::new().set("cx",1).set("cy",3).set("r",1).set("fill", "#ede"))
-        .add(Circle::new().set("cx",3).set("cy",3).set("r",1).set("fill", "#fd5"))
-        .set("patternTransform", "scale(0.5) rotate(-62.34667)");
-
+        .add(Rectangle::new().set("width", 2).set("height",2).set("fill","#b97"))
+        .add(Circle::new().set("cx",0.5).set("cy",0.5).set("r",0.5).set("fill", "#963"))
+        .add(Circle::new().set("cx",1.5).set("cy",0.5).set("r",0.5).set("fill", "#ed2"))
+        .add(Circle::new().set("cx",0.5).set("cy",1.5).set("r",0.5).set("fill", "#ede"))
+        .add(Circle::new().set("cx",1.5).set("cy",1.5).set("r",0.5).set("fill", "#fd5"));
 
     let pattern_3_definition = Pattern::new()
-        .set("width", image_width)
-        .set("height", image_height)
+        .set("x",-5)
+        .set("y",-5)
+        .set("width", image_width+10.0)
+        .set("height", image_height+10.0)
         .set("patternUnits", "userSpaceOnUse")
         .set("id", "pattern_3")
-        .add(Rectangle::new().set("width", image_width).set("height",image_height).set("fill","url(#pattern_3a)").set("filter", "url(#displacement_3)"));
+        .add(Rectangle::new().set("width", image_width+10.0).set("height",image_height+10.0).set("fill","url(#pattern_3a)").set("filter", "url(#displacement_3)"));
 
     let definitions = Definitions::new()
         .add(hexagon_definition)
         .add(tile_1_definition)
         .add(tile_2_definition)
         .add(tile_3_definition)
-        .add(blur_filter_definition)
         .add(displacement_filter_1_definition)
         .add(displacement_filter_2_definition)
         .add(displacement_filter_3_definition)

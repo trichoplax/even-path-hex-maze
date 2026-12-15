@@ -1,6 +1,6 @@
-<svg height="2598.0762113533156" viewBox="0 0 231.15470053837925 259.80762113533154" width="2311.5470053837926" xmlns="http://www.w3.org/2000/svg">
+<svg height="2251.6660498395404" viewBox="0 0 200 225.16660498395402" width="2000" xmlns="http://www.w3.org/2000/svg">
 <defs>
-<path d="M125.20235,129.25429 A1.5,1.5,0,0,1,125.20235,130.55333 L120.95235,137.91455 A1.5,1.5,0,0,1,119.82735,138.56407 L111.32735,138.56407 A1.5,1.5,0,0,1,110.20235,137.91455 L105.95235,130.55333 A1.5,1.5,0,0,1,105.95235,129.25429 L110.20235,121.893074 A1.5,1.5,0,0,1,111.32735,121.24355 L119.82735,121.24355 A1.5,1.5,0,0,1,120.95235,121.893074 z" id="hexagon" stroke="none"/>
+<path d="M109.625,111.933784 A1.5,1.5,0,0,1,109.625,113.23282 L105.375,120.59404 A1.5,1.5,0,0,1,104.25,121.24355 L95.75,121.24355 A1.5,1.5,0,0,1,94.625,120.59404 L90.375,113.23282 A1.5,1.5,0,0,1,90.375,111.933784 L94.625,104.57257 A1.5,1.5,0,0,1,95.75,103.92305 L104.25,103.92305 A1.5,1.5,0,0,1,105.375,104.57257 z" id="hexagon" stroke="none"/>
 <g id="tile_1">
 <use href="#hexagon"/>
 </g>
@@ -10,58 +10,54 @@
 <g id="tile_3">
 <use href="#hexagon"/>
 </g>
-<filter filterUnits="userSpaceOnUse" id="blur">
-<feGaussianBlur stdDeviation="0.3"/>
-</filter>
-<filter filterUnits="UserSpaceOnUse" id="displacement_1">
-<feTurbulence baseFrequency="0.2" numOctaves="2" result="turbulence" type="turbulence"/>
+<filter filterUnits="UserSpaceOnUse" height="100%" id="displacement_1" width="100%" x="0%" y="0%">
+<feTurbulence baseFrequency="0.2" numOctaves="2" result="turbulence" type="fractalNoise"/>
 <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="9" xChannelSelector="R" yChannelSelector="G"/>
 </filter>
-<filter filterUnits="UserSpaceOnUse" id="displacement_2">
+<filter filterUnits="UserSpaceOnUse" height="100%" id="displacement_2" width="100%" x="0%" y="0%">
 <feTurbulence baseFrequency="0.1" numOctaves="2" result="turbulence" type="turbulence"/>
-<feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+<feDisplacementMap in="SourceGraphic" in2="turbulence" scale="2" xChannelSelector="R" yChannelSelector="G"/>
 </filter>
-<filter filterUnits="UserSpaceOnUse" id="displacement_3">
-<feGaussianBlur result="blur" stdDeviation="0.2"/>
+<filter filterUnits="UserSpaceOnUse" height="100%" id="displacement_3" width="100%" x="0%" y="0%">
 <feTurbulence baseFrequency="1" numOctaves="1" result="turbulence" type="fractalNoise"/>
-<feDisplacementMap in="blur" in2="turbulence" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+<feDisplacementMap in="SourceGraphic" in2="turbulence" scale="17" xChannelSelector="R" yChannelSelector="G"/>
 </filter>
-<pattern height="3.3" id="pattern_1a" patternTransform="scale(0.9755)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
+<pattern height="3.3" id="pattern_1a" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
 <circle cx="1.5" cy="1.5" fill="#e42" r="1.2"/>
 </pattern>
-<pattern height="3.3" id="pattern_1b" patternTransform="scale(0.9755) rotate(54.33766)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
+<pattern height="3.3" id="pattern_1b" patternTransform="rotate(54.33766)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
 <circle cx="1.5" cy="1.5" fill="#88a" r="1.2"/>
 </pattern>
-<pattern height="3.3" id="pattern_1c" patternTransform="scale(0.9755) rotate(12.34667)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
+<pattern height="3.3" id="pattern_1c" patternTransform="rotate(12.34667)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
 <circle cx="1.5" cy="1.5" fill="#937" r="1.2"/>
 </pattern>
-<pattern height="259.80762113533154" id="pattern_1d" patternUnits="userSpaceOnUse" width="231.15470053837925" x="0" y="0">
-<rect fill="url(#pattern_1a)" height="259.80762113533154" width="231.15470053837925"/>
-<rect fill="url(#pattern_1b)" height="259.80762113533154" width="231.15470053837925"/>
-<rect fill="url(#pattern_1c)" height="259.80762113533154" width="231.15470053837925"/>
+<pattern height="225.16660498395402" id="pattern_1d" patternUnits="userSpaceOnUse" width="200" x="0" y="0">
+<rect fill="url(#pattern_1a)" height="225.16660498395402" width="200"/>
+<rect fill="url(#pattern_1b)" height="225.16660498395402" width="200"/>
+<rect fill="url(#pattern_1c)" height="225.16660498395402" width="200"/>
 </pattern>
-<pattern height="259.80762113533154" id="pattern_1" patternUnits="userSpaceOnUse" width="231.15470053837925" x="0" y="0">
-<rect fill="url(#pattern_1d)" filter="url(#displacement_1)" height="259.80762113533154" width="231.15470053837925"/>
+<pattern height="235.16660498395402" id="pattern_1" patternUnits="userSpaceOnUse" width="210" x="-5" y="-5">
+<rect fill="url(#pattern_1d)" filter="url(#displacement_1)" height="235.16660498395402" width="210"/>
 </pattern>
-<pattern height="9" id="pattern_2a" patternTransform="scale(0.25) rotate(-62.34667)" patternUnits="userSpaceOnUse" width="9">
-<rect fill="#c97" height="9" width="9"/>
-<rect fill="#953" height="9" width="3"/>
+<pattern height="3" id="pattern_2a" patternTransform="rotate(-62.34667)" patternUnits="userSpaceOnUse" width="3">
+<rect fill="#c97" height="3" width="3"/>
+<rect fill="#953" height="3" width="1"/>
 </pattern>
-<pattern height="259.80762113533154" id="pattern_2" patternUnits="userSpaceOnUse" width="231.15470053837925">
-<rect fill="url(#pattern_2a)" filter="url(#displacement_2)" height="259.80762113533154" width="231.15470053837925"/>
+<pattern height="235.16660498395402" id="pattern_2" patternUnits="userSpaceOnUse" width="210" x="-5" y="-5">
+<rect fill="url(#pattern_2a)" filter="url(#displacement_2)" height="235.16660498395402" width="210"/>
 </pattern>
-<pattern height="4" id="pattern_3a" patternTransform="scale(0.5) rotate(-62.34667)" patternUnits="userSpaceOnUse" width="4">
-<rect fill="#b97" height="4" width="4"/>
-<circle cx="1" cy="1" fill="#963" r="1"/>
-<circle cx="3" cy="1" fill="#ed2" r="1"/>
-<circle cx="1" cy="3" fill="#ede" r="1"/>
-<circle cx="3" cy="3" fill="#fd5" r="1"/>
+<pattern height="2" id="pattern_3a" patternUnits="userSpaceOnUse" width="2">
+<rect fill="#b97" height="2" width="2"/>
+<circle cx="0.5" cy="0.5" fill="#963" r="0.5"/>
+<circle cx="1.5" cy="0.5" fill="#ed2" r="0.5"/>
+<circle cx="0.5" cy="1.5" fill="#ede" r="0.5"/>
+<circle cx="1.5" cy="1.5" fill="#fd5" r="0.5"/>
 </pattern>
-<pattern height="259.80762113533154" id="pattern_3" patternUnits="userSpaceOnUse" width="231.15470053837925">
-<rect fill="url(#pattern_3a)" filter="url(#displacement_3)" height="259.80762113533154" width="231.15470053837925"/>
+<pattern height="235.16660498395402" id="pattern_3" patternUnits="userSpaceOnUse" width="210" x="-5" y="-5">
+<rect fill="url(#pattern_3a)" filter="url(#displacement_3)" height="235.16660498395402" width="210"/>
 </pattern>
 </defs>
-<mask height="259.80762113533154" id="mask_1" width="231.15470053837925" x="0" y="0">
+<mask height="225.16660498395402" id="mask_1" width="200" x="0" y="0">
 <use fill="white" href="#hexagon" x="-14.999999999999996" y="8.66025403784439"/>
 <use fill="white" href="#hexagon" x="-0.00000000000000318172571617472" y="-17.32050807568877"/>
 <use fill="white" href="#hexagon" x="-30.000000000000004" y="-17.32050807568876"/>
@@ -90,7 +86,7 @@
 <use fill="white" href="#hexagon" x="14.999999999999986" y="-95.26279441628826"/>
 <use fill="white" href="#hexagon" x="89.99999999999999" y="34.64101615137749"/>
 </mask>
-<mask height="259.80762113533154" id="mask_2" width="231.15470053837925" x="0" y="0">
+<mask height="225.16660498395402" id="mask_2" width="200" x="0" y="0">
 <use fill="white" href="#hexagon" x="15.000000000000004" y="25.98076211353316"/>
 <use fill="white" href="#hexagon" x="29.99999999999999" y="-0.000000000000014210854715202004"/>
 <use fill="white" href="#hexagon" x="45" y="25.980762113533153"/>
@@ -116,7 +112,7 @@
 <use fill="white" href="#hexagon" x="-0.000000000000019090354297048322" y="-103.92304845413263"/>
 <use fill="white" href="#hexagon" x="89.99999999999996" y="-51.961524227066356"/>
 </mask>
-<mask height="259.80762113533154" id="mask_3" width="231.15470053837925" x="0" y="0">
+<mask height="225.16660498395402" id="mask_3" width="200" x="0" y="0">
 <use fill="white" href="#hexagon" x="0.0000000000000010605752387249068" y="17.32050807568877"/>
 <use fill="white" href="#hexagon" x="-15.000000000000002" y="-8.66025403784438"/>
 <use fill="white" href="#hexagon" x="14.999999999999993" y="-8.660254037844393"/>
@@ -137,7 +133,7 @@
 <use fill="white" href="#hexagon" x="89.99999999999996" y="-34.641016151377585"/>
 <use fill="white" href="#hexagon" x="89.99999999999997" y="17.32050807568873"/>
 </mask>
-<rect fill="url(#pattern_1)" height="259.80762113533154" mask="url(#mask_1)" width="231.15470053837925"/>
-<rect fill="url(#pattern_2)" height="259.80762113533154" mask="url(#mask_2)" width="231.15470053837925"/>
-<rect fill="url(#pattern_3)" height="259.80762113533154" mask="url(#mask_3)" width="231.15470053837925"/>
+<rect fill="url(#pattern_1)" height="225.16660498395402" mask="url(#mask_1)" width="200"/>
+<rect fill="url(#pattern_2)" height="225.16660498395402" mask="url(#mask_2)" width="200"/>
+<rect fill="url(#pattern_3)" height="225.16660498395402" mask="url(#mask_3)" width="200"/>
 </svg>
