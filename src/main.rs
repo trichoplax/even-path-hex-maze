@@ -257,7 +257,7 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .set("y","0%")
         .set("width","100%")
         .set("height","100%")
-        .add(FilterEffectTurbulence::new().set("type","fractalNoise").set("baseFrequency",0.2).set("numOctaves",2).set("result","turbulence"))
+        .add(FilterEffectTurbulence::new().set("type","fractalNoise").set("baseFrequency",0.2).set("numOctaves",1).set("result","turbulence"))
         .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",9).set("xChannelSelector","R").set("yChannelSelector","G"));
 
     let displacement_filter_2_definition = Filter::new()
@@ -267,7 +267,7 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .set("y","0%")
         .set("width","100%")
         .set("height","100%")
-        .add(FilterEffectTurbulence::new().set("type","turbulence").set("baseFrequency",0.1).set("numOctaves",2).set("result","turbulence"))
+        .add(FilterEffectTurbulence::new().set("type","turbulence").set("baseFrequency",0.1).set("numOctaves",1).set("result","turbulence"))
         .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",2).set("xChannelSelector","R").set("yChannelSelector","G"));
 
     let displacement_filter_3_definition = Filter::new()
@@ -277,7 +277,7 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .set("y","0%")
         .set("width","100%")
         .set("height","100%")
-        .add(FilterEffectTurbulence::new().set("type","fractalNoise").set("baseFrequency",1).set("numOctaves",1).set("result","turbulence"))
+        .add(FilterEffectTurbulence::new().set("type","fractalNoise").set("baseFrequency",0.3).set("numOctaves",1).set("result","turbulence"))
         .add(FilterEffectDisplacementMap::new().set("in","SourceGraphic").set("in2","turbulence").set("scale",17).set("xChannelSelector","R").set("yChannelSelector","G"));
 
     let pattern_1a_definition = Pattern::new()
