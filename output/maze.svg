@@ -1,0 +1,143 @@
+<svg height="259.80762113533154" viewBox="0 0 231.15470053837925 259.80762113533154" width="231.15470053837925" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path d="M125.20235,129.25429 A1.5,1.5,0,0,1,125.20235,130.55333 L120.95235,137.91455 A1.5,1.5,0,0,1,119.82735,138.56407 L111.32735,138.56407 A1.5,1.5,0,0,1,110.20235,137.91455 L105.95235,130.55333 A1.5,1.5,0,0,1,105.95235,129.25429 L110.20235,121.893074 A1.5,1.5,0,0,1,111.32735,121.24355 L119.82735,121.24355 A1.5,1.5,0,0,1,120.95235,121.893074 z" id="hexagon" stroke="none"/>
+<g id="tile_1">
+<use href="#hexagon"/>
+</g>
+<g id="tile_2">
+<use href="#hexagon"/>
+</g>
+<g id="tile_3">
+<use href="#hexagon"/>
+</g>
+<filter filterUnits="userSpaceOnUse" id="blur">
+<feGaussianBlur stdDeviation="0.3"/>
+</filter>
+<filter filterUnits="UserSpaceOnUse" id="displacement_1">
+<feTurbulence baseFrequency="0.2" numOctaves="2" result="turbulence" type="turbulence"/>
+<feDisplacementMap in="SourceGraphic" in2="turbulence" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter filterUnits="UserSpaceOnUse" id="displacement_2">
+<feTurbulence baseFrequency="0.1" numOctaves="2" result="turbulence" type="turbulence"/>
+<feDisplacementMap in="SourceGraphic" in2="turbulence" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter filterUnits="UserSpaceOnUse" id="displacement_3">
+<feGaussianBlur result="blur" stdDeviation="0.2"/>
+<feTurbulence baseFrequency="1" numOctaves="1" result="turbulence" type="fractalNoise"/>
+<feDisplacementMap in="blur" in2="turbulence" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<pattern height="3.3" id="pattern_1a" patternTransform="scale(0.9755)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
+<circle cx="1.5" cy="1.5" fill="#e42" r="1.2"/>
+</pattern>
+<pattern height="3.3" id="pattern_1b" patternTransform="scale(0.9755) rotate(54.33766)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
+<circle cx="1.5" cy="1.5" fill="#88a" r="1.2"/>
+</pattern>
+<pattern height="3.3" id="pattern_1c" patternTransform="scale(0.9755) rotate(12.34667)" patternUnits="userSpaceOnUse" width="3.3" x="0" y="0">
+<circle cx="1.5" cy="1.5" fill="#937" r="1.2"/>
+</pattern>
+<pattern height="259.80762113533154" id="pattern_1d" patternUnits="userSpaceOnUse" width="231.15470053837925" x="0" y="0">
+<rect fill="url(#pattern_1a)" height="259.80762113533154" width="231.15470053837925"/>
+<rect fill="url(#pattern_1b)" height="259.80762113533154" width="231.15470053837925"/>
+<rect fill="url(#pattern_1c)" height="259.80762113533154" width="231.15470053837925"/>
+</pattern>
+<pattern height="259.80762113533154" id="pattern_1" patternUnits="userSpaceOnUse" width="231.15470053837925" x="0" y="0">
+<rect fill="url(#pattern_1d)" filter="url(#displacement_1)" height="259.80762113533154" width="231.15470053837925"/>
+</pattern>
+<pattern height="9" id="pattern_2a" patternTransform="scale(0.25) rotate(-62.34667)" patternUnits="userSpaceOnUse" width="9">
+<rect fill="#c97" height="9" width="9"/>
+<rect fill="#953" height="9" width="3"/>
+</pattern>
+<pattern height="259.80762113533154" id="pattern_2" patternUnits="userSpaceOnUse" width="231.15470053837925">
+<rect fill="url(#pattern_2a)" filter="url(#displacement_2)" height="259.80762113533154" width="231.15470053837925"/>
+</pattern>
+<pattern height="4" id="pattern_3a" patternTransform="scale(0.5) rotate(-62.34667)" patternUnits="userSpaceOnUse" width="4">
+<rect fill="#b97" height="4" width="4"/>
+<circle cx="1" cy="1" fill="#963" r="1"/>
+<circle cx="3" cy="1" fill="#ed2" r="1"/>
+<circle cx="1" cy="3" fill="#ede" r="1"/>
+<circle cx="3" cy="3" fill="#fd5" r="1"/>
+</pattern>
+<pattern height="259.80762113533154" id="pattern_3" patternUnits="userSpaceOnUse" width="231.15470053837925">
+<rect fill="url(#pattern_3a)" filter="url(#displacement_3)" height="259.80762113533154" width="231.15470053837925"/>
+</pattern>
+</defs>
+<mask height="259.80762113533154" id="mask_1" width="231.15470053837925" x="0" y="0">
+<use fill="white" href="#hexagon" x="-14.999999999999996" y="8.66025403784439"/>
+<use fill="white" href="#hexagon" x="-0.00000000000000318172571617472" y="-17.32050807568877"/>
+<use fill="white" href="#hexagon" x="-30.000000000000004" y="-17.32050807568876"/>
+<use fill="white" href="#hexagon" x="29.999999999999986" y="-17.320508075688785"/>
+<use fill="white" href="#hexagon" x="-15.000000000000021" y="-43.301270189221924"/>
+<use fill="white" href="#hexagon" x="14.999999999999996" y="-43.30127018922194"/>
+<use fill="white" href="#hexagon" x="44.999999999999986" y="8.660254037844364"/>
+<use fill="white" href="#hexagon" x="60" y="34.641016151377535"/>
+<use fill="white" href="#hexagon" x="-14.999999999999998" y="60.6217782649107"/>
+<use fill="white" href="#hexagon" x="-59.99999999999999" y="-17.32050807568875"/>
+<use fill="white" href="#hexagon" x="-45.000000000000014" y="-43.30127018922191"/>
+<use fill="white" href="#hexagon" x="-0.00000000000001272690286469888" y="-69.28203230275508"/>
+<use fill="white" href="#hexagon" x="44.99999999999999" y="60.6217782649107"/>
+<use fill="white" href="#hexagon" x="0.000000000000005302876193624533" y="86.60254037844385"/>
+<use fill="white" href="#hexagon" x="-74.99999999999997" y="8.66025403784441"/>
+<use fill="white" href="#hexagon" x="-75" y="-43.3012701892219"/>
+<use fill="white" href="#hexagon" x="-30.00000000000002" y="-69.28203230275508"/>
+<use fill="white" href="#hexagon" x="29.999999999999996" y="-69.2820323027551"/>
+<use fill="white" href="#hexagon" x="74.99999999999997" y="8.660254037844354"/>
+<use fill="white" href="#hexagon" x="30.000000000000014" y="86.60254037844388"/>
+<use fill="white" href="#hexagon" x="-29.999999999999996" y="86.60254037844386"/>
+<use fill="white" href="#hexagon" x="-89.99999999999997" y="34.64101615137758"/>
+<use fill="white" href="#hexagon" x="-89.99999999999999" y="-17.320508075688736"/>
+<use fill="white" href="#hexagon" x="-60.00000000000003" y="-69.28203230275507"/>
+<use fill="white" href="#hexagon" x="-15.000000000000057" y="-95.26279441628824"/>
+<use fill="white" href="#hexagon" x="14.999999999999986" y="-95.26279441628826"/>
+<use fill="white" href="#hexagon" x="89.99999999999999" y="34.64101615137749"/>
+</mask>
+<mask height="259.80762113533154" id="mask_2" width="231.15470053837925" x="0" y="0">
+<use fill="white" href="#hexagon" x="15.000000000000004" y="25.98076211353316"/>
+<use fill="white" href="#hexagon" x="29.99999999999999" y="-0.000000000000014210854715202004"/>
+<use fill="white" href="#hexagon" x="45" y="25.980762113533153"/>
+<use fill="white" href="#hexagon" x="0.0000000000000031817257161747205" y="51.96152422706631"/>
+<use fill="white" href="#hexagon" x="-44.999999999999986" y="25.980762113533174"/>
+<use fill="white" href="#hexagon" x="-45.00000000000001" y="-25.980762113533142"/>
+<use fill="white" href="#hexagon" x="44.99999999999998" y="-25.980762113533178"/>
+<use fill="white" href="#hexagon" x="30.000000000000007" y="51.96152422706632"/>
+<use fill="white" href="#hexagon" x="-30" y="51.96152422706632"/>
+<use fill="white" href="#hexagon" x="-59.99999999999999" y="0.000000000000021316282072803006"/>
+<use fill="white" href="#hexagon" x="29.999999999999996" y="-51.961524227066334"/>
+<use fill="white" href="#hexagon" x="59.99999999999998" y="-0.00000000000002842170943040401"/>
+<use fill="white" href="#hexagon" x="-14.999999999999996" y="77.94228634059947"/>
+<use fill="white" href="#hexagon" x="-60" y="51.96152422706633"/>
+<use fill="white" href="#hexagon" x="-74.99999999999997" y="25.98076211353318"/>
+<use fill="white" href="#hexagon" x="60.00000000000001" y="-51.961524227066356"/>
+<use fill="white" href="#hexagon" x="74.99999999999996" y="-25.98076211353319"/>
+<use fill="white" href="#hexagon" x="45.000000000000014" y="77.94228634059948"/>
+<use fill="white" href="#hexagon" x="0.000000000000006363451432349441" y="103.92304845413263"/>
+<use fill="white" href="#hexagon" x="-45" y="77.94228634059948"/>
+<use fill="white" href="#hexagon" x="-89.99999999999997" y="51.96152422706635"/>
+<use fill="white" href="#hexagon" x="-89.99999999999999" y="0.00000000000003552713678800501"/>
+<use fill="white" href="#hexagon" x="-0.000000000000019090354297048322" y="-103.92304845413263"/>
+<use fill="white" href="#hexagon" x="89.99999999999996" y="-51.961524227066356"/>
+</mask>
+<mask height="259.80762113533154" id="mask_3" width="231.15470053837925" x="0" y="0">
+<use fill="white" href="#hexagon" x="0.0000000000000010605752387249068" y="17.32050807568877"/>
+<use fill="white" href="#hexagon" x="-15.000000000000002" y="-8.66025403784438"/>
+<use fill="white" href="#hexagon" x="14.999999999999993" y="-8.660254037844393"/>
+<use fill="white" href="#hexagon" x="-29.999999999999993" y="17.32050807568878"/>
+<use fill="white" href="#hexagon" x="-0.00000000000000636345143234944" y="-34.64101615137754"/>
+<use fill="white" href="#hexagon" x="15.000000000000007" y="43.30127018922194"/>
+<use fill="white" href="#hexagon" x="-45" y="43.30127018922194"/>
+<use fill="white" href="#hexagon" x="-15.000000000000028" y="-60.6217782649107"/>
+<use fill="white" href="#hexagon" x="59.99999999999997" y="-34.64101615137757"/>
+<use fill="white" href="#hexagon" x="74.99999999999999" y="43.30127018922192"/>
+<use fill="white" href="#hexagon" x="-45.000000000000014" y="-60.62177826491069"/>
+<use fill="white" href="#hexagon" x="-60" y="69.28203230275511"/>
+<use fill="white" href="#hexagon" x="-89.99999999999999" y="-34.6410161513775"/>
+<use fill="white" href="#hexagon" x="-75.00000000000003" y="-60.621778264910674"/>
+<use fill="white" href="#hexagon" x="-30.000000000000043" y="-86.60254037844385"/>
+<use fill="white" href="#hexagon" x="29.999999999999993" y="-86.60254037844388"/>
+<use fill="white" href="#hexagon" x="75" y="-60.621778264910766"/>
+<use fill="white" href="#hexagon" x="89.99999999999996" y="-34.641016151377585"/>
+<use fill="white" href="#hexagon" x="89.99999999999997" y="17.32050807568873"/>
+</mask>
+<rect fill="url(#pattern_1)" height="259.80762113533154" mask="url(#mask_1)" width="231.15470053837925"/>
+<rect fill="url(#pattern_2)" height="259.80762113533154" mask="url(#mask_2)" width="231.15470053837925"/>
+<rect fill="url(#pattern_3)" height="259.80762113533154" mask="url(#mask_3)" width="231.15470053837925"/>
+</svg>
