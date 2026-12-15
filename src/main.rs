@@ -458,8 +458,8 @@ fn make_svg_document(tile_types: Vec<u8>, board_size:u32) -> Document {
         .add(Rectangle::new().set("width",image_width).set("height",image_height).set("fill","url(#pattern_2)").set("mask","url(#mask_2)"))
         .add(Rectangle::new().set("width",image_width).set("height",image_height).set("fill","url(#pattern_3)").set("mask","url(#mask_3)"))
         .set("viewBox", (0, 0, image_width, image_height))
-        .set("width", image_width)
-        .set("height",image_height);
+        .set("width", image_width*10.0)
+        .set("height",image_height*10.0);
 
     document
 }
